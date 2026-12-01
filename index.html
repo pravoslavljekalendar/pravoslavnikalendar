@@ -1078,6 +1078,57 @@ margin-right: 10px; white-space: nowrap;">🎶 Чисто срце</h3>
 </div> <!-- Овај затвара кутију од мини календара поста -->
 
 
+<script>
+(function() {
+    const danas = new Date();
+    const g = danas.getFullYear();
+    const m = danas.getMonth();
+    const meseci = ["Јануар","Фебруар","Март","Април","Мај","Јун","Јул","Август","Септембар","Октобар","Новембар","Децембар"];
+    document.getElementById("mini-post-mesec").innerText = meseci[m] + " " + g;
+
+    const a = g % 4, b = g % 7, c = g % 19;
+    const d = (19 * c + 15) % 30;
+    const e = (2 * a + 4 * b - d + 34) % 7;
+    const vaskrs = new Date(g, Math.floor((d + e + 114) / 31) - 1, ((d + e + 114) % 31) + 1);
+    vaskrs.setDate(vaskrs.getDate() + 13);
+
+    const prvi = new Date(g, m, 1).getDay();
+    const start = (prvi === 0) ? 6 : prvi - 1;
+    const danaUMesecu = new Date(g, m + 1, 0).getDate();
+
+    let html = "<tr>";
+    for (let i = 0; i < start; i++) html += "<td style='border:1px solid #cbb894;'></td>";
+    let kol = start;
+
+    for (let dan = 1; dan <= danaUMesecu; dan++) {
+        const dt = new Date(g, m, dan);
+        const diff = Math.round((Date.UTC(g, m, dan) - Date.UTC(vaskrs.getFullYear(), vaskrs.getMonth(), vaskrs.getDate())) / 86400000);
+        const w = dt.getDay();
+        let oznaka = "Мрс", boja = "transparent";
+
+        if ((m + 1 === 11 && dan >= 28) || (m + 1 === 12) || (m + 1 === 1 && dan <= 6)) {
+            if (w === 0 || w === 6) { oznaka = "Риба"; boja = "rgba(214,158,46,0.32)"; }
+            else if (w === 2 || w === 4) { oznaka = "Уље"; boja = "rgba(113,128,150,0.25)"; }
+            else { oznaka = "Вода"; boja = "rgba(66,153,225,0.25)"; }
+        } else if (diff >= -48 && diff <= -1) {
+            if (w === 0 || w === 6) { oznaka = "Уље"; boja = "rgba(113,128,150,0.25)"; }
+            else { oznaka = "Вода"; boja = "rgba(66,153,225,0.25)"; }
+        } else if ((w === 3 || w === 5) && !(m + 1 === 1 && dan >= 7 && dan <= 17) && !(diff >= 1 && diff <= 6) && !(diff >= 50 && diff <= 55)) {
+            oznaka = "Вода"; boja = "rgba(66,153,225,0.25)";
+        }
+
+        const okvirDanas = (dan === danas.getDate()) ? "outline: 2px solid #8b0000; font-weight: bold;" : "";
+        html += `<td style="border:1px solid #cbb894; padding:2px 1px; background:${boja}; ${okvirDanas}; overflow:hidden;">
+            <div style="font-size:12px; font-weight:bold; line-height:1.1;">${dan}</div>
+            <div style="font-size:8.5px; color:#3e2723; line-height:1.1; margin-top:1px;">${oznaka}</div>
+        </td>`;
+        kol++;
+        if (kol === 7 && dan < danaUMesecu) { html += "</tr><tr>"; kol = 0; }
+    }
+    html += "</tr>";
+    document.getElementById("mini-post-telo").innerHTML = html;
+})();
+</script>
 			
 
 <div id="dnevni-prolog-kontejner">
