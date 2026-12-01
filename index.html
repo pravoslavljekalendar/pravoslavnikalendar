@@ -791,7 +791,12 @@ padding: 0; /* Brišemo razmak oko celog tela */
 .procitaj-vise-dugme:hover {
     background-color: #5f0606;
 }
-
+/* 2. Potpuno sakriva Bogorodicu i plejer na svim ekranima užim od 1100px (isto kao i priče) */
+@media screen and (max-width: 849px) {
+    .header-desktop-right-box {
+        display: none !important;
+    }
+}
 /* Сакривање на мобилном телефону да се не згужва екран */
 @media (max-width: 768px) {
     .desna-kolona-stikeri {
