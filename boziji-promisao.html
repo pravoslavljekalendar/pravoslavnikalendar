@@ -787,39 +787,29 @@ color: #f0c674 !important;
 
   <a href="#" class="fiksni-vrh">▲</a>
     </div>
-<script src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
-<div class='clear'></div>
-<script> let trenutniFont = 21; function changeFontSize(val) { trenutniFont += val; if (trenutniFont < 14) trenutniFont = 14; if (trenutniFont > 34) trenutniFont = 34; document.querySelectorAll('.tekst-knjige, .tekst-knjige p').forEach(function(el) { el.style.fontSize = trenutniFont + 'px'; }); } function toggleDarkMode() { document.body.classList.toggle('dark-mode'); } </script>
-
+<script>
+ <div class='column-right-outer'>
+<div class='column-right-inner'>
+<aside>
+<div class='sidebar section' id='sidebar-right-1'><div class='widget Translate' data-version='1' id='Translate1'>
+<h2 class='title'>Translate</h2>
+<div id='google_translate_element'></div>
+<script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'sr',
+        autoDisplay: 'true',
+        layout: google.translate.TranslateElement.InlineLayout.VERTICAL
+      }, 'google_translate_element');
+    }
 
 
   
+  </script>
 
-
-<script>
-// Funkcija koja menja veličinu slova samo unutar teksta knjige
-function changeFontSize(action) {
-  let tekst = document.querySelector('.tekst-knjige');
-  if (tekst) {
-    // Uzimamo trenutnu veličinu slova
-    let currentSize = window.getComputedStyle(tekst).fontSize;
-    // Pretvaramo u čist broj
-    let currentNumber = parseFloat(currentSize);
-    // Računamo novu veličinu
-    let newSize = currentNumber + action;
-    
-    // Dozvoljavamo promenu samo ako je između 16px i 36px
-    if (newSize >= 16 && newSize <= 36) {
-      tekst.style.fontSize = newSize + 'px';
-    }
-  }
-}
-
-// Funkcija za paljenje i gašenje Dark Mode-a
-function toggleDarkMode() {
-  document.body.classList.toggle('dark-mode');
-}
-</script>
+<script src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
+<div class='clear'></div>
+<script> let trenutniFont = 21; function changeFontSize(val) { trenutniFont += val; if (trenutniFont < 14) trenutniFont = 14; if (trenutniFont > 34) trenutniFont = 34; document.querySelectorAll('.tekst-knjige, .tekst-knjige p').forEach(function(el) { el.style.fontSize = trenutniFont + 'px'; }); } function toggleDarkMode() { document.body.classList.toggle('dark-mode'); } </script>
 
 </body>
 </html>
