@@ -582,7 +582,7 @@ h2 { color: #4A3728; } /* Crveni brojevi psalama */
 
 
 
-           <a href="#" class="fiksni-vrh">▲</a>
+            <a href="#" class="fiksni-vrh">▲</a>
     </div>
 <script>
  <div class='column-right-outer'>
@@ -606,20 +606,8 @@ h2 { color: #4A3728; } /* Crveni brojevi psalama */
 
 <script src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
 <div class='clear'></div>
-<script>
-    // Funkcija za font
-    function changeFontSize(val) {
-        let body = document.querySelector('body');
-        let style = window.getComputedStyle(body, null).getPropertyValue('font-size');
-        let currentSize = parseFloat(style);
-        body.style.fontSize = (currentSize + val) + 'px';
-    }
-
-    // Funkcija za Dark Mode
-    function toggleDarkMode() {
-        document.body.classList.toggle('dark-mode');
-    }
-</script>
+<script> let trenutniFont = 21; function changeFontSize(val) { trenutniFont += val; if (trenutniFont < 14) trenutniFont = 14; if (trenutniFont > 34) trenutniFont = 34; document.querySelectorAll('.tekst-knjige, .tekst-knjige p').forEach(function(el) { el.style.fontSize = trenutniFont + 'px'; }); } function toggleDarkMode() { document.body.classList.toggle('dark-mode'); } </script>
 
 </body>
 </html>
+
