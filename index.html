@@ -712,26 +712,6 @@ padding: 0; /* Brišemo razmak oko celog tela */
     left: 17px;
 }	
 
-/* ПРЕЛЕП ОКИВР ЗА ОБИЧНЕ ЈПГ СЛИКЕ СВЕТИТЕЉА */
-.sveca-jpg-ikona { 
-    width: 100%;
-    max-width: 160px; /* Величина слике на десној страни */
-    height: auto; 
-    margin: 0 auto 15px auto; 
-    display: block;
-    border-radius: 10px; /* Благо заобљени углови */
-    border: 2px solid #8b6f47; /* Твој прелепи златни/браон рам */
-    /* Ова сенка даје ефекат да икона лебди изнад папира */
-    box-shadow: 0 5px 12px rgba(0,0,0,0.2); 
-    transition: 0.3s;
-}
-
-/* Ефекат када мишем пређеш преко слике на лаптопу */
-.sveca-jpg-ikona:hover {
-    transform: scale(1.05); /* Слика се нежно повећа */
-    box-shadow: 0 8px 16px rgba(0,0,0,0.3); /* Сенка постаје дубља */
-}
-
 /* 💻 ДЕСНА КОЛОНА НА ЛАПТОПУ (Према твом стилу за стикере) */
 .desna-kolona-stikeri {
     display: block;
@@ -742,34 +722,59 @@ padding: 0; /* Brišemo razmak oko celog tela */
     padding: 10px;
     text-align: center;
 }
+	
+/* ПРЕЛЕП ОКИВР ЗА ОБИЧНЕ ЈПГ СЛИКЕ СВЕТИТЕЉА */
+.sveca-jpg-ikona { 
+    width: 100%;
+    max-width: 160px; 
+    height: auto; 
+    margin: 0 auto 15px auto; 
+    display: block;
+    border-radius: 14px; 
+    border: 2px solid #c99b42;  
+    box-shadow: 0 5px 15px rgba(0,0,0,0.18); 
+    transition: 0.3s;
+}
 
-/* Картица коју си сама дизајнирала у Фотошопу */
+.sveca-jpg-ikona:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+
+/* Чист приказ без оквира и кутије око иконе */
 .sveca-kartica-desno {
-    background: rgba(242, 230, 201, 0.8); /* Твоја нежна прозирна беж */
-    border: 1px solid #8b6f47;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 20px;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: none;
     transition: 0.3s;
 }
 
-/* Прелепо лебдење при преласку мишем */
 .sveca-kartica-desno:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transform: translateY(-4px);
 }
 
-/* Слика свеца са лепом сенком која је одваја од папира */
 .sveca-slika-desno {
-    max-width: 110px;
+    width: 100%;
+    max-width: 250px;
     height: auto;
     margin-bottom: 12px;
-    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+    border-radius: 14px;
+    border: 2px solid #c99b42;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.18);
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 /* Твоје препознатљиво бордо дугме */
@@ -791,12 +796,7 @@ padding: 0; /* Brišemo razmak oko celog tela */
 .procitaj-vise-dugme:hover {
     background-color: #5f0606;
 }
-/* 2. Potpuno sakriva Bogorodicu i plejer na svim ekranima užim od 1100px (isto kao i priče) */
-@media screen and (max-width: 849px) {
-    .header-desktop-right-box {
-        display: none !important;
-    }
-}
+
 /* Сакривање на мобилном телефону да се не згужва екран */
 @media (max-width: 768px) {
     .desna-kolona-stikeri {
@@ -804,12 +804,12 @@ padding: 0; /* Brišemo razmak oko celog tela */
     }
 }
 
+
 	
 @media (prefers-color-scheme: dark) {
    body {
 padding: 0; /* Brišemo razmak oko celog tela */
 }
-
 /* UNIVERZALNO SAKRIVANJE ZA WIDGET REŽIM */
 .widget-mode header, 
 .widget-mode footer, 
