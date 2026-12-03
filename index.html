@@ -48,6 +48,27 @@ flex-direction: column !important; /* Ređa stvari JEDNU ISPOD DRUGE */
     align-items: center; /* Centira dugmiće unutar kontejnera */
 }
 
+	.blog-pecat {
+    position: absolute; /* Ово га вади из реда */
+    top: 50px;           /* Висина - подеси како ти одговара */
+    left: 300px;         /* Ово га гура ДЕСНО од твог главног контејнера */
+    background: rgba(242, 230, 201, 0.4); 
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 2px solid #2E1B08; /* Твоја тамнобраон */
+    text-decoration: none;
+    color: #2E1B08;           /* Твоја тамнобраон за слова */
+    
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 9999;
+}
+.blog-pecat:hover {
+    background: rgba(242, 230, 201, 0.9);
+    transform: scale(1.1);
+}
+
+	
 .dugme {
 display: block; /* Vidljiv je */
 background: rgba(242, 230, 201, 0.88); /*  sa providnošću */
@@ -150,9 +171,10 @@ margin-bottom: 15px;
 
 /* 3. Sabijanje teksta unutar kutije */
 #datum, #svetitelj, #pouka-dana, #post-tip #praznik, #obicno, #sadrzaj, #crveno, {
-line-height: 1.1;
-margin-bottom: 5px !important;
-display: block;
+
+    line-height: 1.1;
+    margin-bottom: 5px !important;
+    display: block;
 }
 
 /* 1. Smanjuje prostor oko linije (hr) */
@@ -213,7 +235,25 @@ display: block;
     left: 15px;
 }
 
+/* Твоја бордо дугмад преправљена за линкове читања */
+.citaj-dugme { 
+  background-color: #8b0000; 
+  color: white; 
+  border: none; 
+  padding: 10px 14px; 
+  text-decoration: none;
+  font-weight: bold; 
+  font-size: 14px;
+  border-radius: 4px; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: background-color 0.3s;
+  display: inline-block;
+  width: 85%; 
+} 
 
+.citaj-dugme:hover { 
+  background-color: #5f0606; 
+} 
 
 
 /* Stil za pismo da bude otmeno levo */
@@ -297,66 +337,93 @@ display: block;
 }
 
 
-/* ==========================================================================
-   ZAJEDNIČKA PODEŠAVANJA ZA LEVI I DESNI BOKS (Boje i reljef efekat)
-   ========================================================================== */
-/* 1. ЗАЈЕДНИЧКИ СТИЛ ЗА ОБЕ ГЛАВНЕ КУТИЈЕ */
-.header-desktop-left-box, 
+/* Podrazumevano sakriveno na mobilnom telefonu */
+.desktop-price-levo, .desktop-price-desno {
+    display: none;
+}
+
+/* Prikazuje se SAMO na laptopu (ekrani širi od 850px) */
+@media screen and (min-width: 850px) {
+    .desktop-price-levo, .desktop-price-desno {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: absolute;
+        width: 24%;
+        z-index: 5;
+    }
+
+    .desktop-price-levo {
+        left: 20px;
+        top: 180px;
+    }
+
+    .desktop-price-desno {
+        right: 20px;
+        top: 180px;
+    }
+}
+
+	
+   /* Stil preuzet iz tvog Prologa/Psaltira - providan papir sa 3D linijom na dnu */
+.kartica-prica {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    border-bottom: 3px solid #8b6f47; /* Tvoja 3px 3D linija na dnu teksta! */
+    padding: 15px 10px 25px 10px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: justify;
+    color: #3e2723;
+}
+
+.kartica-naslov {
+    color: #8b0000;
+    font-weight: bold;
+    font-size: 21px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* ДЕСНИ БОКС (Овде позиција остаје јер је десна страна за сада једна велика кутија) */
 .header-desktop-right-box {
-    background-color: rgba(245, 240, 230, 0.9); 
-    border: 1px solid #8b6f47;                   
-    border-radius: 20px;                       
+    position: absolute;
+    right: 20px;
+    top: 180px;
+    width: 25%;
+    box-sizing: border-box;
     padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #8b6f47;
+    
+    display: flex;             /* флекс магија */
+    flex-direction: column;    /* Ређа све у колону (слику, па плејер испод) */
+    align-items: center;       /* Центрирање по ширини */
+    gap: 15px;              
+    
     font-size: 20px;
     text-align: justify;
+    
+    /* ТВОЈИ ЕФЕКТИ РЕЉЕФА ЗА ДЕСНУ КУТИЈУ */
     box-shadow: inset 0 2px 6px rgba(255,255,255,0.25),
                 inset 0 -2px 4px rgba(0,0,0,0.15),
                 0 6px 12px rgba(0,0,0,0.25);
     transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
-    box-sizing: border-box;
-
-    /* ОВО ЈЕ СПАС: Форсира све унутар кутије да иде у низ наниже, без преклапања */
-    display: flex;
-    flex-direction: column;
-    gap: 20px;          /* Прави сигуран размак између слике, плејера и приче */
-    height: auto;       /* Спољна кутија се сама издужује према садржају */
 }
 
-/* 2. ФИКСНЕ ПОЗИЦИЈЕ НА ЕКРАНУ */
-.header-desktop-left-box {
-    position: absolute;
-    left: 20px;
-    top: 180px;
-    width: 25%;
-}
-
-.header-desktop-right-box {
-    position: absolute;
-    right: 20px;
-    top: 180px;  
-    width: 25%;  
-}
-
-/* 3. СТИЛ ЗА КУТИЈУ СА ПРИЧОМ (И ЛЕВО И ДЕСНО) */
-.prica-unutar-boxa {
-    background: rgba(252, 245, 229, 0.4); 
-    border-radius: 8px; 
-    border: 1px solid #8b6f47; 
-    padding: 15px; 
-    width: 100%;
-    box-sizing: border-box;
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-.naslov-header-desktop-left,
 .naslov-header-desktop-right {	
     color: #8b0000;      
     text-align: center;  
     font-size: 21px; 	
-    margin-top: 0;
-    margin-bottom: 10px;
 }
+
+
+
+	
 .player-wrapper {
     width: 100%;
     height: 50px; /* Daj mu fiksnu visinu da ne nestaje */
@@ -401,22 +468,23 @@ audio::-webkit-media-controls-volume-slider {
     width: 25%;  /* Isto kao box da se poravna */
     z-index: 999;
 }
+
+	
 /* mobilni: Ovde boks živi i leti desno */
 .header-centar-box {
-display: block; /* Vidljiv je */
+background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    border-bottom: 3px solid #8b6f47; /* Tvoja 3px 3D linija na dnu teksta! */
 padding: 25px;
 width: 350px !important;            
 border-radius: 20px;
 position: relative !important; /* OVO JE KLJUČ: Da stoji ISPOD svega, ne PREKO svega */
 margin: 10px auto !important; /* Razmak od potpisa i centar */
-border: 1px solid #8b6f47;
 font-size: 20px;
 text-align: justify;
-/* NOVO: unutrašnja i spoljašnja senka za “reljef” efekt */
-box-shadow: inset 0 2px 6px rgba(255,255,255,0.25),
-inset 0 -2px 4px rgba(0,0,0,0.15),
-0 6px 12px rgba(0,0,0,0.25);
-transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+
 }
 
 .naslov-header-centar-box {	
@@ -578,16 +646,10 @@ margin: 0;
 }
 }
 
-/* Prva kočnica: Briše laptop box sa telefona */
-@media screen and (max-width: 430px) {
-    .header-desktop-right-box {
-        display: none !important;
-    }
-} /* <--- OVA ZAGRADA MORA DA BUDE TU */
 
 /* Prva kočnica: Briše laptop box sa telefona */
-@media screen and (max-width: 430px) {
-    .header-desktop-left-box {
+@media screen and (max-width: 849px) {
+    .header-desktop-right-box {
         display: none !important;
     }
 } /* <--- OVA ZAGRADA MORA DA BUDE TU */
@@ -604,7 +666,7 @@ margin: 0;
         z-index: 9999;                 /* Da bude sigurno iznad svega */
     }
 
-}
+
 
 /* LEVA SOBA (Pečati, Translate, Hamburger) */
 .column-left-mobile {
@@ -633,7 +695,7 @@ margin: 0;
 }
 
 /* LAPTOP: Tri jasna stuba (Levo - Centar - Desno) */
-.glavni-vagon--mobile {
+.glavni-vagon-mobile {
     display: flex !important;
     justify-content: space-between !important;
     align-items: flex-start !important;
@@ -660,7 +722,7 @@ margin: 0;
 }
 
 
-
+	
 @media (max-width: 430px) {
 .container { padding: 20px; width: 100%; }
 .header-mobile-box, .header-desktop-box {
@@ -695,7 +757,25 @@ padding: 0; /* Brišemo razmak oko celog tela */
 }
 
 
+/* Магија за кроћење стикера на телефону */
+@media screen and (max-width: 600px) {
+    .stiker-pecat, .stiker-psaltir { 
+        width: 80px !important; /* Постају мали као дугмићи */
+        height: auto;
+    }
+    #output_danas { 
+        margin-top: 80px !important; /* Гурамо Свеца мало ниже да га не прекрију */
+    }
+}
 
+@media screen and (max-width: 600px) {
+    /* Ово смањује твоје велике печате на телефону */
+    .stiker-pecat, .stiker-psaltir { 
+        width: 80px !important; /* Да буду мали и симпатични */
+        position: relative !important; /* Да не лебде преко текста */
+        display: inline-block;
+        margin: 5px;
+    }
 
 
 
@@ -712,17 +792,6 @@ padding: 0; /* Brišemo razmak oko celog tela */
     left: 17px;
 }	
 
-/* 💻 ДЕСНА КОЛОНА НА ЛАПТОПУ (Према твом стилу за стикере) */
-.desna-kolona-stikeri {
-    display: block;
-    position: absolute;
-    right: 20px;
-    top: 180px;
-    width: 25%;
-    padding: 10px;
-    text-align: center;
-}
-	
 /* ПРЕЛЕП ОКИВР ЗА ОБИЧНЕ ЈПГ СЛИКЕ СВЕТИТЕЉА */
 .sveca-jpg-ikona { 
     width: 100%;
@@ -741,6 +810,18 @@ padding: 0; /* Brišemo razmak oko celog tela */
     box-shadow: 0 8px 16px rgba(0,0,0,0.3);
 }
 
+/* 💻 ДЕСНА КОЛОНА НА ЛАПТОПУ */
+.desna-kolona-stikeri {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 180px;
+    width: 24%;
+    max-width: 260px;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+}
 
 /* Чист приказ без оквира и кутије око иконе */
 .sveca-kartica-desno {
@@ -810,6 +891,7 @@ html, body {
    body {
 padding: 0; /* Brišemo razmak oko celog tela */
 }
+
 /* UNIVERZALNO SAKRIVANJE ZA WIDGET REŽIM */
 .widget-mode header, 
 .widget-mode footer, 
@@ -835,8 +917,102 @@ padding: 0; /* Brišemo razmak oko celog tela */
   box-shadow: none !important;
   border: none !important;
 }
+
+
+	/* Na mobilnom neka se vrati u sredinu ili ispod logoa */
+@media (max-width: 480px) {
+    /* МОБИЛНИ: Да не побегне са екрана телефона */
+/* На телефону нека буде у центру испод Ризнице */
+@media (max-width: 480px) {
+    .blog-pecat {
+        position: static;   
+        display: block;
+        margin: 10px auto;
+        width: fit-content;
+    }
+   
+@media (max-width: 480px) {
+    .stiker-dugme {
+        position: static;
+        display: block;
+        margin: 20px auto;
+        width: 100px;
+    }
+   
+ /* --- МОБИЛНИ --- */
+@media (max-width: 480px) {
+    .container { width: 100%; max-width: 100%; padding: 5px; margin: 0; }
+    .blog-pecat, .pouke-pecat, .stiker-dugme {
+        position: static !important;   
+        display: block !important;
+        margin: 15px auto !important;
+        width: fit-content !important;
+        text-align: center;
+    .stiker-dugme { width: 80px !important; }
+    .gornja-traka { justify-content: center; gap: 10px; padding: 10px; }
+    .meseci { min-width: 140px; }
+}
+
+/* 1. Sprečava belu prugu i pomeranje ekrana ulevo na mobilnom telefonu */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* 2. Potpuno sakriva Bogorodicu i plejer na svim ekranima užim od 1100px (isto kao i priče) */
+@media screen and (max-width: 849px) {
+    .header-desktop-right-box {
+        display: none !important;
+    }
+}
+/* Kartica za prečicu Akatista u levoj koloni */
+.akatist-precica-box {
+    background: rgba(242, 230, 201, 0.85);
+    border: 1px solid #8b6f47;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    margin-bottom: 20px;
+}
+.akatist-precica-box img {
+    max-width: 140px;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid rgba(139, 111, 71, 0.4);
+    margin-bottom: 10px;
+}
+.akatist-precica-naslov {
+    font-size: 18px;
+    font-weight: bold;
+    color: #4A3728;
+    margin-bottom: 12px;
+}
+.akatist-precica-dugme {
+    display: inline-block;
+    background-color: #8b0000;
+    color: #ffffff;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    border-radius: 6px;
+    width: 80%;
+}
+
+		
  </style>
 
+<script src="https://onesignal.com" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "5a345762-6312-4cf2-9883-6ff1a5aa680a",
+    });
+  });
+</script>
+	
 </head>
 
 <body>
@@ -866,14 +1042,14 @@ padding: 0; /* Brišemo razmak oko celog tela */
         </select>
     </div> 
 
-
-
-<div class="pismo-prekidac" style="text-align: center;"> 
+<!-- Dugmići za promenu pisma -->
+<div class="pismo-prekidac" style="text-align: center;">
     <span onclick="preslovi('cir')" style="cursor:pointer; padding: 5px 10px;">Ћир</span> | 
-    <span onclick="preslovi('lat')" style="cursor:pointer; padding: 5px 10px;">Lat</span> | 
-    <!-- ОВДЕ СМО УБАЦИЛИ ДИРЕКТАН ЛИНК ЗА ТВОГ БРАТАНЦА У АМЕРИЦИ -->
-    <a href="index-en.html" style="text-decoration: none; color: #4A3728; padding: 5px 10px;"></a> 
+    <span onclick="preslovi('lat')" style="cursor:pointer; padding: 5px 10px;">Lat</span>
+	<span onclick="prevediNaEngleski()" style="cursor:pointer; padding: 5px 10px;"></span>
 </div>
+
+
   <!-- 2. Hamburger zona (Tri crtice) -->
         <div class="hamburger-zona">
             <a href="#header_right">
@@ -891,7 +1067,12 @@ padding: 0; /* Brišemo razmak oko celog tela */
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
 
 
-	<div class="kalendar-okvir" style="background: transparent; border: 1px solid rgba(139, 111, 71, 0.5); border-radius: 15px; padding: 10px; width: 95%; max-width: 360px; margin: 15px auto;">
+
+
+ <!-- 2. SREDNJA SOBA (Kalendar, dugmići, šetajuća molitva i Translate - sve u centru!) -->
+    <div class="column-center">
+        
+ 	<div class="kalendar-okvir" style="background: transparent; border: 1px solid rgba(139, 111, 71, 0.5); border-radius: 15px; padding: 10px; width: 95%; max-width: 360px; margin: 15px auto;">
 
     <!-- GORNJI RED: Datum i Post -->
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(139, 111, 71, 0.2); padding-bottom: 5px;">
@@ -905,29 +1086,35 @@ padding: 0; /* Brišemo razmak oko celog tela */
     <!-- DOLE: Opis -->
     <div id="pouka-dana" style="text-align: center;"></div>
 </div>
-		
+
 <!-- лебдећи стикер који је сада жива пречица за мрежу -->
 <a href="stikeri.html" class="stiker-dugme" title="Кликни за моје стикере!"style="width: 80px;">
     <img src="mojstiker.png" alt="Стикер Пречица" style="width: 100%; height: auto; border: none; display: block;">
 </a>
 	
-      <!-- GLAVNA DUGMAD (Izvan papira da ne leluja ekran) -->
+
+<a href="blog.html" class="blog-pecat">🕊️ Блог</a>
+	
+    <!-- GLAVNA DUGMAD (Izvan papira da ne leluja ekran) -->
     <div class="column-center" style="margin-top: 20px;">
 	<div style="text-align: center; margin: 10px auto 14px;">
   <a href="majice.html" style="display: inline-block; padding: 6px 18px; background: rgba(255, 250, 240, 0.85); color: #6e1414; text-decoration: none; font-size: 14px; font-weight: bold; border: 1px solid #c99b42; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.06);">
     ☦️ Спомен мајице (Часни појас) &rarr;
   </a>
 </div>
-		
             <a href="januar-2026.html" class="dugme">ПРАВОСЛАВНИ КАЛЕНДАР</a>
             <a href="psaltir.html" class="dugme">ПСАЛТИР</a>
             <a href="molitvenik-i-akatisti.html" class="dugme">МОЛИТВЕНИК И АКАТИСТИ</a>
-              <a href="novi-zavet.html" class="dugme">СВЕТО ПИСМО И ТУМАЧЕЊЕ</a>
+            <a href="novi-zavet.html" class="dugme">СВЕТО ПИСМО И ТУМАЧЕЊЕ</a>
             <a href="ohridski-prolog.html#april16" class="dugme">ОХРИДСКИ ПРОЛОГ</a>
-		    <a href="audio-biblija.html" class="dugme">🎧 АУДИО БИБЛИЈА</a>
+		    <a href="audio-biblija.html" class="dugme">🎧 АУДИО БИБЛИЈА И ПСАЛТИР</a>
+		    <a href="video.html" class="dugme">ВИДЕО</a>
 		    <a href="pravoslavni-post.html" class="dugme">📅 Календар поста и празника</a>
+
+
      </div>
 
+	
 	<!-- 1. PUTUJUĆA MOLITVA (Симбол вере) -->
 <div style="width: 100%; max-width: 400px; margin: 20px auto; overflow: hidden; background: rgba(242, 230, 201, 0.4); border-radius: 10px; padding: 5px;">
     <marquee direction="left" scrollamount="4" scrolldelay="50">
@@ -961,29 +1148,24 @@ padding: 0; /* Brišemo razmak oko celog tela */
             <h3 style="color: #8b0000; margin-top: 30px;">ДУХОВНА РИЗНИЦА</h3>
             <ul class="lista-molitvi">
                <li><a href="post-i-trapave-sedmice.html">📖Пост и трапаве седмице</a></li>
-                   
-				<li><a href="vaskrsnji-kalendar-i-post.html">📅 Васкршњи календар и пост (2025-2030)</a></li>
+                    <li><a href="vaskrsnji-kalendar.html">📅 Васкршњи календар (2025-2030)</a></li>
                     <li><a href="praznici.html">📅 Значајни празници у 2026.</a></li>
-				<li><a href="audio-molitve.html">🎶Аудио молитве и песме</a></li>
-				<li><a href="majice.html" target="_blank">🛍️ Спомен мајице (Часни појас)</a></li>
-				    <li><a href="duhovne-knjige.html">📜 Духовне књиге</a></li> 
+				<li><a href="audio-molitve.html">🎶Класична музика</a></li>
+				 <li><a href="duhovne-knjige.html">📜 Духовне књиге</a></li> 
 				    <li><a href="duhovne-pouke.html">💡 Духовне поуке</a></li>
                     <li><a href="duhovne-poucne-price.html">📜 Духовне поучне приче</a></li>
-				
+				<li><a href="majice.html" target="_blank">🛍️ Спомен мајице (Часни појас)</a></li>
             </ul>
         </div>
     </div>
 </div> <!-- KRAJ KONTEJNERA -->
 
 
-
-
 <div class="container">
 
+<div id="google_translate_element" style="display:inline-block;"></div>
 
 
-            <!-- Kontejner za Google prevodilac (zauzima manje mesta na ekranu) -->
-<div id="google_translate_element" style="margin: 10px; text-align: center;"></div>
 
 
 
@@ -993,25 +1175,13 @@ padding: 0; /* Brišemo razmak oko celog tela */
 <div class="column-center">	
 
 
-        <p class="potpis">Чисто срце - Ауторска песма - Љубав Православље</p>
+        <p class="potpis">ПРАВОСЛАВЉЕ РИЗНИЦА - Љубав Православље</p>
 
         </div>
+ 
 
-<div style="background: rgba(242, 230, 201, 0.88); border: 1px solid #8b6f47; 
-border-radius: 8px; padding: 5px 12px; 
-max-width: 440px; margin: 8px auto; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; 
-align-items: center; justify-content: space-between;">
-    <h3 style="margin-top: 0; color: #4A3728; font-size: 18px; 
-margin-right: 10px; white-space: nowrap;">🎶 Чисто срце</h3>
-    <audio id="pesma1" controls preload="none" onended="document.getElementById('pesma2').play()">
-       <source src="pesme/cisto-srce.mp3" type="audio/mpeg">
-    </audio>
-</div>
-	
 
-</div>
-
- <!-- PSALTIR -->
+  <!-- ПЛЕЈЕР 1: Аудио пслалтир -->
   <div style="background: rgba(242, 230, 201, 0.88); 
             border: 1px solid #8b6f47; border-radius: 8px; 
             padding: 5px 12px; max-width: 440px; 
@@ -1044,15 +1214,14 @@ margin-right: 10px; white-space: nowrap;">🎶 Чисто срце</h3>
 
 	
 
-	<div style="text-align: center; margin: 16px auto;">
+<div style="text-align: center; margin: 16px auto;">
     <a href="duhovne-knjige.html" style="text-decoration: none; display: inline-block;">
-        <img src="planeta1.gif" alt="Духовне књиге" style="width: 240px; max-width: 100%; height: auto; border-radius: 14px; border: 2px solid #c99b42; box-shadow: 0 5px 15px rgba(0,0,0,0.18); display: block; margin: 0 auto;">
+        <img src="merkur1.gif" alt="Духовне књиге" style="width: 240px; max-width: 100%; height: auto; border-radius: 14px; border: 2px solid #c99b42; box-shadow: 0 5px 15px rgba(0,0,0,0.18); display: block; margin: 0 auto;">
         <div style="margin-top: 8px; font-size: 16px; font-weight: bold; color: #8b0000;">
             📚 Духовне књиге ➔
         </div>
     </a>
 </div>	
-
 
 <div style="text-align: center; margin: 16px auto;">
 
@@ -1080,36 +1249,11 @@ margin-right: 10px; white-space: nowrap;">🎶 Чисто срце</h3>
             ✦ Отвори цео календар поста ➔
         </a>
     </div>
-</div> <!-- Овај затвара кутију од мини календара поста -->
+  </div>
 
 <div style="margin: 10px auto 14px auto; padding: 8px 12px; max-width: 92%; background-color: rgba(139, 90, 43, 0.08); border-left: 3px solid #8b0000; border-radius: 6px; font-size: 12px; line-height: 1.4; color: #3e2723; text-align: left;">
     <strong>Напомена:</strong> Приказани начин поста је оријентациони (по типику). Сваки верник начин поста прилагођава свом здрављу и могућностима у договору са својим свештеником.
 </div>  
-
-	
-
-			
-
-<div id="dnevni-prolog-kontejner">
-    <!-- Овде ће скрипта аутоматски убацити данашњи дан -->
-    <p style="text-align:center;">Учитавам житије дана...</p>
-</div>	
-</div> 
-</div>
-
-
-<div class="desktop-price-desno">
-
-    <div style="text-align: center; padding: 0 10px;">
-        <img src="getsimanski-vrt.jpg" alt="Гетсимански врт" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 12px auto; border-radius: 14px; border: 2px solid #c99b42; box-shadow: 0 5px 15px rgba(0,0,0,0.18);">
-        <a href="molitvenik.html" class="citaj-dugme" style="display: block; width: 100%; box-sizing: border-box;">📖 Молитвеник</a>
-    </div>
-
-    <div style="padding: 8px 10px; border-radius: 16px; border: 1px solid #8b6f47; box-shadow: inset 0 2px 6px rgba(255,255,255,0.25), 0 4px 10px rgba(0,0,0,0.2);">
-        <audio controls style="width: 100%; display: block;">
-            <source src="pesme/pojas.mp3" type="audio/mpeg">
-        </audio>
-    </div>
 
 <script>
 (function() {
@@ -1162,52 +1306,62 @@ margin-right: 10px; white-space: nowrap;">🎶 Чисто срце</h3>
     document.getElementById("mini-post-telo").innerHTML = html;
 })();
 </script>
+		
 
-	
-<div class="header-desktop-right-box" style="top: 850px; padding: 10px;">
-    <audio controls>
-        <source src="pesme/pojas.mp3" type="audio/mpeg">
-    </audio>
-</div>
-</div>
-   
-<div class="desktop-price-desno" style="top: 920px;">
-	<div class="zadusnice-tabela" style="width: 100%; max-width: 400px; margin: 20px auto; text-align: center;">	
- </div>
+<div id="dnevni-prolog-kontejner">
+    <!-- Овде ће скрипта аутоматски убацити данашњи дан -->
+    <p style="text-align:center;">Учитавам житије дана...</p>
+</div>	
+
+<div class="desktop-price-desno">
+
+    <div style="text-align: center; padding: 0 10px;">
+        <img src="getsimanski-vrt.jpg" alt="Гетсимански врт" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto 12px auto; border-radius: 14px; border: 2px solid #c99b42; box-shadow: 0 5px 15px rgba(0,0,0,0.18);">
+        <a href="molitvenik.html" class="citaj-dugme" style="display: block; width: 100%; box-sizing: border-box;">📖 Молитвеник</a>
+    </div>
+
+    <div style="padding: 8px 10px; border-radius: 16px; border: 1px solid #8b6f47; box-shadow: inset 0 2px 6px rgba(255,255,255,0.25), 0 4px 10px rgba(0,0,0,0.2);">
+        <audio controls style="width: 100%; display: block;">
+            <source src="pesme/pojas.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Одмах испод овога настављају твоје Задушнице и Молитва у Гетсиманском врту -->
 
 
 
-<table style="width: 80%; border-collapse: collapse; background-color: transparent; border: 1px solid #8b6f47; border-radius: 8px; 
-overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3); margin: 20px 0 20px 30px !important;">
-    <thead>
-        <tr style="background-color: transparent; border-bottom: 1px solid #8b6f47;">
-            <th colspan="2" style="padding: 12px; text-align: center; color: #4A3728; font-weight: bold; border: 1px solid #8b6f47;">
-                Задушнице у 2026. години
-            </th>
-        </tr>
-    </thead>
-    <tbody style="color: #4A3728; font-weight: bold; text-align: center;">
-        <tr>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">14. фебруар</td>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Зимске (Месопусне)</td>
-        </tr>
-        <tr>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">30. мај</td>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Летње (Духовске)</td>
-        </tr>
-        <tr>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">10. октобар</td>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Јесење (Михољске)</td>
-        </tr>
-        <tr>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">7. новембар</td>
-            <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Митровске</td>
-        </tr>
-    </tbody>
-</table>
 
-	
-  <div class="kartica-prica">
+
+    <div class="kartica-prica">
+    <table style="width: 80%; border-collapse: collapse; background-color: transparent; border: 1px solid #8b6f47; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px    rgba(0,0,0,0.3); margin: 20px 0 20px 30px !important;">
+        <thead>
+            <tr style="background-color: transparent; border-bottom: 1px solid #8b6f47;">
+                <th colspan="2" style="padding: 12px; text-align: center; color: #4A3728; font-weight: bold; border: 1px solid #8b6f47;">
+                    Задушнице у 2026. години
+                </th>
+            </tr>
+        </thead>
+        <tbody style="color: #4A3728; font-weight: bold; text-align: center;">
+            <tr>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">14. фебруар</td>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Зимске (Месопусне)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">30. мај</td>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Летње (Духовске)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">10. октобар</td>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Јесење (Михољске)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">7. новембар</td>
+                <td style="padding: 10px; border: 1px solid rgba(139, 111, 71, 0.4);">Митровске</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="kartica-prica">
         <h3 class="kartica-naslov" style="color: #8b0000;">Молитва Исуса Христа у Гетсиманском врту</h3>
         <p>
             Господ, обавивши са Својим Ученицима Тајну Вечеру и давши им Своје поуке, пошао с њима на Маслинову Гору (Мт. 26, 30, Мк. 14, 26, Лк. 22, 39). Путем је Он наставио да казује Своје последње поуке, након којих Се обратио Небеском Оцу с молитвом за Своје ученике и за оне који поверују речи њиховој (Јн. 17).
@@ -1759,6 +1913,24 @@ function googleTranslateElementInit() {
     </div>
 </div>
 
+	
+<!-- АУТОРСКИ ТЕКСТ О ПОРЕКЛУ И ПОВЕРЕЊУ САДРЖАЈА (ИЗА ЦРНЕ ТРАКЕ) --> <div style="max-width: 720px; margin: 35px auto 20px auto; padding: 0 18px;
+																		   color: #4A3728; font-size: 14.5px; line-height: 1.65; text-align: left;">
+	<p style="margin-bottom: 12px;"> Црквени календар, молитвеник и духовни садржаји на порталу <strong>Љубав Православље</strong> 
+		настали су након пажљивог прикупљања и провере података из званичних црквених извора, уз саветовање са свештенством где год је то било потребно.
+		Садржај редовно допуњујемо, проверавамо и ажурирамо како бисмо посетиоцима пружили поуздане и прегледне информације за свакодневни молитвени живот. </p> 
+	<p style="margin: 0;"> Поред православног календара, житија светих, акатиста и Светог Писма, портал доноси и ауторске духовне поуке, поучне приче,
+		дигиталне стикере и оригиналне православне песме створене са жељом да буду на духовну корист и утеху свим верницима. </p> </div> 
+	<!-- ЕЛЕГАНТНА ЦРНА ТРАКА У ПОДНОЖЈУ (FOOTER) --> <footer style="background-color: #1c1c1c; color: #e0e0e0; padding: 18px 25px; margin-top: 25px;
+														  font-family: sans-serif; font-size: 13px; width: 100vw; position: relative; left: 50%;
+														  right: 50%; margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;">
+		<!-- ЛЕВА СТРАНА: АУТОРСКА ПРАВА --> <div style="color: #cccccc;"> © 2026 Љубав Православље. Сва права задржана. </div> 
+		
+
+
+
+	
+
 <script> const meseciLinkovi = [ 
 	"januar-2026.html", "februar-2026.html", "mart-2026.html", "april-2026.html", 
 	"maj-2026.html", "jun-2026.html", "jul-2026.html", "avgust-2026.html",
@@ -1799,15 +1971,11 @@ function googleTranslateElementInit() {
 	prikaziMiniKalendar(); 
 </script>
 
-	
 
 
-	
 </body>
 </html>
-
-
-
+	
 	
 
 
