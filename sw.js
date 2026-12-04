@@ -1,4 +1,4 @@
-const CACHE_NAME ='pravoslavna-riznica-final-v88';
+const CACHE_NAME ='pravoslavna-riznica-final-v89';
 const OFFLINE_ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,8 @@ const OFFLINE_ASSETS = [
   './stikeri.html',
   './mojstiker.png',
   './donate1.png',
+  './pravoslavni-post.html',
+  
   
   './psaltir1/001.mp3',
   './psaltir1/002.mp3',
@@ -421,6 +423,9 @@ const OFFLINE_ASSETS = [
   './trojerucica.png',
   './tisina-snaga.png',
   './donate1.png',
+  './zemlja.gif',
+  './merkur1.gif',
+  
   './stari-zavet/sadrzaj.htm',
    './jovan-1.html', './jovan-2.html', './jovan-3.html', './jovan-4.html', './jovan-5.html',
   './jovan-6.html', './jovan-7.html', './jovan-8.html', './jovan-9.html', './jovan-10.html',
