@@ -1884,6 +1884,39 @@ function googleTranslateElementInit() {
   }
 </script>
 
+
+<div style="text-align: center; margin: 18px auto;">
+    <button onclick="podeliAplikaciju()" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; background-color: #8b0000; color: #ffffff; border: 2px solid #c99b42; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
+        📤 Препоручи апликацију пријатељима
+    </button>
+    <div id="share-poruka" style="margin-top: 8px; font-size: 13px; color: #2e7d32; font-weight: bold; display: none;">
+        ✅ Линк је копиран! Сада га можете налепити на Viber, WhatsApp или у поруку.
+    </div>
+</div>
+
+<script>
+function podeliAplikaciju() {
+    const naslov = 'Љубав Православље – Црквени календар и Молитвеник';
+    const tekst = '☦ Препоручујем ти бесплатну православну апликацију „Љубав Православље“ (Црквени календар, Молитвеник, Свето писмо, Псалтир, Житија светих и духовне поуке):';
+    const link = 'https://google.com';
+
+    if (navigator.share) {
+        navigator.share({
+            title: naslov,
+            text: tekst,
+            url: link
+        }).catch(() => {});
+    } else {
+        navigator.clipboard.writeText(tekst + ' ' + link);
+        const obavestenje = document.getElementById('share-poruka');
+        obavestenje.style.display = 'block';
+        setTimeout(() => { obavestenje.style.display = 'none'; }, 5000);
+    }
+}
+</script>
+
+
+	
 <div style="max-width: 720px; margin: 25px auto; padding: 18px 22px; background: linear-gradient(135deg, #fdf8ee, #f5e8cc); border: 2px solid #c99b42; border-radius: 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
   <div style="font-size: 19px; font-weight: bold; color: #6e1414; margin-bottom: 6px;">
     👕 Подржите наш рад – Мајице „Поклоњење Часном појасу 2026“
