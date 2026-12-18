@@ -397,6 +397,7 @@ const OFFLINE_ASSETS = [
   './nikolaj.jpg',
   './mitrovdan.jpg',
   './mala-gospojina.jpg',
+   './post.jpg',
  
   './ljubi-i-prastaj.png',
  './mojstiker.png',
