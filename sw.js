@@ -18,7 +18,7 @@ const OFFLINE_ASSETS = [
   './mojstiker.png',
   './donate1.png',
   './pravoslavni-post.html',
-  
+  './video.html',
   
   './psaltir1/001.mp3',
   './psaltir1/002.mp3',
