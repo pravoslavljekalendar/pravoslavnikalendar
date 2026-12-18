@@ -1,4 +1,4 @@
-const CACHE_NAME ='pravoslavna-riznica-final-v91';
+const CACHE_NAME ='pravoslavna-riznica-final-v92';
 const OFFLINE_ASSETS = [
   './',
   './index.html',
